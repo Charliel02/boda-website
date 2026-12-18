@@ -80,6 +80,13 @@
   .phone.dark{background:var(--navy)}
   .sb{display:flex;justify-content:space-between;padding:10px 20px 2px;font-size:10px;font-weight:700}
   .phone .screen{padding:10px 16px 16px;flex:1}
+  .phone .shot{display:block;width:100%;height:auto}
+  .phone:has(.shot){border-radius:44px;border-width:7px;background:#000}
+  .screens-strip{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:56px}
+  .screens-strip figure{margin:0;width:220px;text-align:center}
+  .screens-strip .phone{width:220px;border-radius:36px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+  .screens-strip .phone:has(.shot){border-radius:36px}
+  .screens-strip figcaption{margin-top:14px;font-size:14px;color:var(--muted)}
   .ph-title{font-size:19px;font-weight:800;letter-spacing:-.3px}
   .ph-link{font-size:11px;color:var(--coral);font-weight:600}
   .tabbar{display:flex;justify-content:space-around;align-items:flex-end;background:#fff;border-top:1px solid #eee;padding:8px 4px 12px;font-size:8.5px;color:#bbb;text-align:center;position:relative}
@@ -200,7 +207,7 @@
   .steps-col{position:relative;min-height:380px}
   .stepx{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(40px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
   .stepx.on{opacity:1;transform:none;pointer-events:auto}
-  .phones-col{position:relative;width:290px;height:640px;perspective:1000px}
+  .phones-col{position:relative;width:290px;height:660px;perspective:1000px}
   .phones-col .pslot{position:absolute;inset:0;display:flex;align-items:center;opacity:0;transform:translateY(60px) scale(.9) rotateY(8deg);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
   .phones-col .pslot.on{opacity:1;transform:none}
   .phones-col .phone{box-shadow:0 30px 70px rgba(0,0,49,.28)}
@@ -287,7 +294,7 @@
     .steps-col{min-height:260px;width:100%;text-align:center;order:2}
     .stepx{align-items:center}
     .stepx .checks{text-align:left}
-    .phones-col{order:1;width:240px;height:520px}
+    .phones-col{order:1;width:240px;height:540px}
     .phones-col .phone{width:240px}
     .dots{display:none}
     h2{font-size:clamp(26px,7vw,34px)}
@@ -302,7 +309,7 @@
     <div class="nav-links">
       <a href="#features">Features</a>
       <a href="#story">The App</a>
-      <a href="#menu">AI Chef</a>
+      <a href="#menu">Menu</a>
       <a href="#move">Move</a>
       <a href="#pricing">Pricing</a>
     </div>
@@ -316,80 +323,19 @@
     <div>
       <span class="pill">Nutrition · AI Chef · Real Dietitians · Workouts</span>
       <h1><span class="w">Eat</span> <span class="w">better</span> <span class="w">without</span> <span class="w"><em>thinking</em></span> <span class="w"><em>harder.</em></span></h1>
-      <p class="sub">BODA plans your meals, builds your grocery list, tracks your macros, adapts your workouts — and puts a real registered dietitian in your corner when you want one.</p>
+      <p class="sub">BODA plans your meals, builds your grocery list, tracks your macros, adapts your workouts, and puts a real registered dietitian in your corner when you want one.</p>
       <div class="cta-row">
         <a class="btn" href="mailto:info@bodanutrition.com?subject=BODA%20beta%20access">Join the beta</a>
         <a class="btn ghost" href="#story">See what it does</a>
       </div>
-      <p class="sub" style="font-size:14px;margin-top:14px;opacity:.85">Now in private beta on TestFlight — request an invite and we'll send you a link.</p>
+      <p class="sub" style="font-size:14px;margin-top:14px;opacity:.85">Now in private beta on TestFlight. Request an invite and we'll send you a link.</p>
     </div>
 
-    <!-- HOME screen — the actual design mockup (BODA_01_Home.svg), embedded verbatim -->
+    <!-- HOME screen: real iOS simulator capture (Dec 16, 2026) -->
     <div class="hero-phone-wrap">
       <div class="hero-phone" id="heroPhone">
         <div class="phone">
-          <svg width="390" height="844" viewBox="0 0 390 844" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif">
-            <rect width="390" height="844" fill="#FEFEF2"/>
-            <text x="28" y="34" font-size="14" font-weight="600" fill="#000031">9:41</text>
-            <text x="362" y="34" font-size="13" fill="#000031" text-anchor="end">5G  100%</text>
-            <text x="24" y="86" font-size="13" fill="#8A8A99">Tuesday, June 24</text>
-            <text x="24" y="112" font-size="24" font-weight="600" fill="#000031">Good morning, Charlie</text>
-            <circle cx="354" cy="92" r="20" fill="#FFE6D9"/>
-            <text x="354" y="97" font-size="14" font-weight="600" fill="#993C1D" text-anchor="middle">C</text>
-            <rect x="20" y="136" width="350" height="196" rx="20" fill="#FFFFFF" stroke="#ECEAE0"/>
-            <circle cx="108" cy="234" r="58" fill="none" stroke="#F1EFE8" stroke-width="12"/>
-            <circle cx="108" cy="234" r="58" fill="none" stroke="#FF6F63" stroke-width="12" stroke-linecap="round" stroke-dasharray="240 365" transform="rotate(-90 108 234)"/>
-            <text x="108" y="230" font-size="28" font-weight="600" fill="#000031" text-anchor="middle">1,420</text>
-            <text x="108" y="250" font-size="12" fill="#8A8A99" text-anchor="middle">of 2,100 kcal</text>
-            <text x="196" y="190" font-size="13" fill="#8A8A99">Protein</text>
-            <text x="350" y="190" font-size="13" font-weight="600" fill="#000031" text-anchor="end">96 / 145 g</text>
-            <rect x="196" y="198" width="154" height="7" rx="3.5" fill="#F1EFE8"/>
-            <rect x="196" y="198" width="102" height="7" rx="3.5" fill="#000031"/>
-            <text x="196" y="232" font-size="13" fill="#8A8A99">Carbs</text>
-            <text x="350" y="232" font-size="13" font-weight="600" fill="#000031" text-anchor="end">150 / 220 g</text>
-            <rect x="196" y="240" width="154" height="7" rx="3.5" fill="#F1EFE8"/>
-            <rect x="196" y="240" width="105" height="7" rx="3.5" fill="#378ADD"/>
-            <text x="196" y="274" font-size="13" fill="#8A8A99">Fat</text>
-            <text x="350" y="274" font-size="13" font-weight="600" fill="#000031" text-anchor="end">38 / 60 g</text>
-            <rect x="196" y="282" width="154" height="7" rx="3.5" fill="#F1EFE8"/>
-            <rect x="196" y="282" width="98" height="7" rx="3.5" fill="#FF6F63"/>
-            <text x="196" y="316" font-size="12" fill="#1D9E75" font-weight="600">On track for today</text>
-            <text x="24" y="368" font-size="16" font-weight="600" fill="#000031">Quick add</text>
-            <rect x="20" y="382" width="110" height="84" rx="16" fill="#FFFFFF" stroke="#ECEAE0"/>
-            <circle cx="75" cy="416" r="16" fill="#FFE9E3"/>
-            <text x="75" y="421" font-size="16" fill="#FF6F63" text-anchor="middle">+</text>
-            <text x="75" y="452" font-size="13" fill="#000031" text-anchor="middle">Log food</text>
-            <rect x="140" y="382" width="110" height="84" rx="16" fill="#FFFFFF" stroke="#ECEAE0"/>
-            <rect x="183" y="402" width="24" height="20" rx="4" fill="none" stroke="#000031" stroke-width="2"/>
-            <text x="195" y="452" font-size="13" fill="#000031" text-anchor="middle">Scan</text>
-            <rect x="260" y="382" width="110" height="84" rx="16" fill="#FFFFFF" stroke="#ECEAE0"/>
-            <circle cx="315" cy="416" r="16" fill="#FF6F63"/>
-            <text x="315" y="452" font-size="13" fill="#000031" text-anchor="middle">Ask coach</text>
-            <rect x="20" y="486" width="350" height="76" rx="18" fill="#FFFFFF" stroke="#ECEAE0"/>
-            <text x="40" y="518" font-size="15" font-weight="600" fill="#000031">Water</text>
-            <text x="40" y="540" font-size="13" fill="#8A8A99">5 of 8 glasses</text>
-            <rect x="190" y="514" width="160" height="10" rx="5" fill="#EAF3FB"/>
-            <rect x="190" y="514" width="100" height="10" rx="5" fill="#4A9FE8"/>
-            <text x="350" y="544" font-size="12" fill="#4A9FE8" text-anchor="end" font-weight="600">+ glass</text>
-            <rect x="20" y="582" width="350" height="92" rx="18" fill="#FFE6D9"/>
-            <circle cx="58" cy="628" r="22" fill="#FFFFFF"/>
-            <text x="58" y="633" font-size="15" font-weight="600" fill="#993C1D" text-anchor="middle">S</text>
-            <text x="92" y="618" font-size="14" font-weight="600" fill="#000031">Sarah, your dietitian</text>
-            <text x="92" y="640" font-size="12.5" fill="#993C1D">"Great protein day - keep it up!"</text>
-            <text x="92" y="660" font-size="12.5" fill="#8A8A99">Tap to message</text>
-            <rect x="0" y="772" width="390" height="72" fill="#FFFFFF"/>
-            <line x1="0" y1="772" x2="390" y2="772" stroke="#ECEAE0"/>
-            <text x="55" y="810" font-size="22" fill="#000031" text-anchor="middle">&#8962;</text>
-            <text x="55" y="830" font-size="10" fill="#000031" text-anchor="middle">Home</text>
-            <text x="140" y="810" font-size="20" fill="#B5B5BF" text-anchor="middle">&#9645;</text>
-            <text x="140" y="830" font-size="10" fill="#B5B5BF" text-anchor="middle">Journal</text>
-            <circle cx="195" cy="800" r="24" fill="#FF6F63"/>
-            <text x="195" y="804" font-size="11" fill="#FEFEF2" text-anchor="middle">Coach</text>
-            <text x="250" y="810" font-size="20" fill="#B5B5BF" text-anchor="middle">&#9638;</text>
-            <text x="250" y="830" font-size="10" fill="#B5B5BF" text-anchor="middle">Plan</text>
-            <text x="335" y="810" font-size="20" fill="#B5B5BF" text-anchor="middle">&#9825;</text>
-            <text x="335" y="830" font-size="10" fill="#B5B5BF" text-anchor="middle">Progress</text>
-          </svg>
+          <img class="shot" src="img/screens/home.webp" alt="BODA Home screen: Good afternoon, Charlie, with today's plan and next workout" width="600" height="1304" fetchpriority="high" decoding="async">
         </div>
       </div>
     </div>
@@ -401,38 +347,34 @@
   <div class="wrap">
     <span class="kicker reveal">One app, five tabs</span>
     <h2 class="reveal d1">Everything between "what should I eat?" and "done."</h2>
-    <p class="lede reveal d2">BODA is built around five simple spaces — Home, Journal, Coach, Menu, and Move — that work together so healthy eating stops being a second job.</p>
+    <p class="lede reveal d2">BODA is built around five simple spaces, Home, Journal, Coach, Menu and Move, that work together so healthy eating stops being a second job.</p>
     <div class="grid">
       <div class="feature reveal">
-        <div class="icon bg-coral">📓</div>
-        <h3>Journal — logging that takes seconds</h3>
+        <h3>Journal: logging that takes seconds</h3>
         <p>Track what you eat without the chore.</p>
         <ul>
-          <li>Barcode scanning — always free</li>
+          <li>Barcode scanning, always free</li>
           <li>USDA + branded food database search</li>
-          <li>Snap a photo → AI reads the macros</li>
+          <li>Snap a photo and BODA reads the macros</li>
           <li>Micronutrients, trends &amp; blood-test insights</li>
         </ul>
       </div>
       <div class="feature reveal d1">
-        <div class="icon bg-blue">🏠</div>
-        <h3>Home — your health at a glance</h3>
-        <p>One dashboard that tells you how today is going.</p>
+        <h3>Home: your day at a glance</h3>
+        <p>One screen that tells you what is next today.</p>
         <ul>
-          <li>Calorie ring &amp; live macro bars</li>
-          <li>Streaks that keep you showing up</li>
-          <li>Notes from your dietitian, right up top</li>
-          <li>Apple Health sync built in</li>
+          <li>Meals, supplements and your workout in one ring</li>
+          <li>A short note from BODA, right up top</li>
+          <li>Your day as a timeline, with what is next</li>
         </ul>
       </div>
       <div class="feature reveal d2">
-        <div class="icon bg-navy">🏃</div>
-        <h3>Move — workouts that adapt to you</h3>
+        <h3>Move: workouts that fit your week</h3>
         <p>Training plans tuned to your level, age, and mobility.</p>
         <ul>
-          <li>Quick questionnaire → starter workout week</li>
-          <li>Adaptive AI plan that re-tunes as you go</li>
-          <li>Challenges, streaks &amp; leaderboards with friends</li>
+          <li>Today's workout, ready when you are</li>
+          <li>Programs, or build your own</li>
+          <li>Intervals on your Apple Watch</li>
         </ul>
       </div>
     </div>
@@ -448,41 +390,41 @@
         <div class="stepx" data-step="0">
           <span class="kicker">Macro tracking</span>
           <h2>Your macros, minus the math.</h2>
-          <p class="lede">Scan a barcode, search the database, or snap a photo of your plate — BODA fills in the calories, protein, carbs, and fat for you.</p>
+          <p class="lede">Scan a barcode, search the database, or snap a photo of your plate, and BODA fills in the calories, protein, carbs, and fat for you.</p>
           <ul class="checks">
             <li>Today's intake with live macro bars</li>
             <li>Water &amp; micronutrients at a glance</li>
-            <li>AI photo logging — point, shoot, done</li>
+            <li>Photo logging: point, shoot, done</li>
           </ul>
         </div>
         <div class="stepx" data-step="1">
-          <span class="kicker">AI Coach</span>
+          <span class="kicker">Coach</span>
           <h2>Just tell it what you ate.</h2>
-          <p class="lede">The Coach button lives at the center of the app. Ask anything about nutrition — or message what you had for lunch and it's logged with full macros, instantly.</p>
+          <p class="lede">The Coach button lives at the center of the app. Ask anything about food, or tell it what you had for lunch. It asks what it needs to, then builds a log card with the macros, ready to add.</p>
           <ul class="checks">
             <li>Log by text, voice, or photo</li>
             <li>Instant answers, grounded in your goals</li>
-            <li>A real dietitian upgrade when you want one</li>
+            <li>Review the card, then log it in one tap</li>
           </ul>
         </div>
         <div class="stepx" data-step="2">
-          <span class="kicker">The AI Chef</span>
-          <h2>Welcome to Charlie's Kitchen.</h2>
-          <p class="lede">Name your restaurant, meet your chef. BODA plans the whole week — batch-prep sessions and daily meals matched to your calorie target and grocery budget.</p>
+          <span class="kicker">Plan with BODA</span>
+          <h2>Your week, planned in one conversation.</h2>
+          <p class="lede">Answer a couple of quick questions and BODA plans every meal for the week around your targets and the time you have to cook.</p>
           <ul class="checks">
-            <li>A full week planned in one tap</li>
-            <li>Batch prep — cook twice, not fourteen times</li>
-            <li>Ask Chef Remy to adjust anything</li>
+            <li>A full week of meals, planned in chat</li>
+            <li>Weeknight dinners that fit your schedule</li>
+            <li>Swap anything by asking</li>
           </ul>
         </div>
         <div class="stepx" data-step="3">
           <span class="kicker">Groceries</span>
-          <h2>Order your groceries right from the app.</h2>
-          <p class="lede">Your meal plan becomes a shopping list automatically — then one tap sends the whole thing to your Kroger cart. No store, no typing, no forgetting the quinoa.</p>
+          <h2>Your groceries, sent to Instacart.</h2>
+          <p class="lede">Your week becomes one grocery list. Tick off what you already have, then send the rest to Instacart in one tap. No typing, no forgetting the cilantro.</p>
           <ul class="checks">
-            <li>List auto-built from this week's menu</li>
-            <li>One tap → your entire cart, ordered in-app</li>
-            <li>Prefer the store? Check items off as you shop</li>
+            <li>List built from this week's menu</li>
+            <li>Skip what is already in your kitchen</li>
+            <li>Prefer the store? Shop it yourself from the list</li>
           </ul>
         </div>
       </div>
@@ -492,168 +434,22 @@
 
         <!-- Journal -->
         <div class="pslot on" data-step="0">
-          <div class="phone">
-            <div class="sb"><span>9:41</span><span>5G · 100%</span></div>
-            <div class="screen">
-              <div style="display:flex;justify-content:space-between;align-items:center">
-                <div class="ph-title">Journal</div>
-                <div class="ph-link">Today ›</div>
-              </div>
-              <div class="intake">
-                <div>
-                  <div class="lab">TODAY'S INTAKE</div>
-                  <div class="big">1,850 <small>/ 3,100 cal</small></div>
-                  <div class="mlabels">
-                    <div class="ml">PROTEIN<div class="b"><i style="width:67%"></i></div></div>
-                    <div class="ml">CARBS<div class="b"><i style="width:50%"></i></div></div>
-                    <div class="ml">FAT<div class="b"><i style="width:44%"></i></div></div>
-                  </div>
-                  <div class="grams">128 / 190g&nbsp;&nbsp;·&nbsp;&nbsp;150 / 300g&nbsp;&nbsp;·&nbsp;&nbsp;40 / 90g</div>
-                </div>
-                <div class="ring60"><div class="in">60%</div></div>
-              </div>
-              <div class="duo">
-                <div class="wcard"><div class="k" style="color:#1B9E8F">WATER</div><div class="v">4 / 8 <small>cups</small></div></div>
-                <div class="wcard"><div class="k" style="color:#1FA55A">MICROS</div><div class="v">7 / 12 <small>on track</small></div></div>
-              </div>
-              <div class="slab">Breakfast · 420 cal</div>
-              <div class="wcard meal"><div class="thumb" style="background:var(--peach)"></div><div><div class="t">Greek yogurt &amp; berries</div><div class="s">420 cal · 30p · 40c · 12f</div></div></div>
-              <div class="slab">Lunch · 560 cal</div>
-              <div class="wcard meal"><div class="thumb" style="background:#E1F3E6"></div><div><div class="t">Chicken &amp; rice bowl</div><div class="s">560 cal · 48p · 55c · 14f</div></div></div>
-              <div class="slab">Dinner</div>
-              <div class="dashed">+ Add dinner</div>
-              <div class="searchrow">
-                <div class="inp">Search a food…</div>
-                <div class="sq" style="background:var(--navy)"></div>
-                <div class="sq" style="background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">+</div>
-              </div>
-            </div>
-            <div class="tabbar">
-              <div><span>🏠</span>Home</div>
-              <div class="active"><span>📓</span>Journal</div>
-              <div><div class="fabc">Coach</div></div>
-              <div><span>🍽️</span>Menu</div>
-              <div><span>🏃</span>Move</div>
-            </div>
-          </div>
+          <div class="phone"><img class="shot" src="img/screens/journal.webp" alt="BODA Journal: today's intake, water, micronutrients and meals" width="600" height="1304" loading="lazy" decoding="async"></div>
         </div>
 
         <!-- Coach chat -->
         <div class="pslot" data-step="1">
-          <div class="phone">
-            <div class="sb"><span>9:41</span><span>5G · 100%</span></div>
-            <div class="screen">
-              <div style="display:flex;justify-content:space-between;align-items:center">
-                <div class="ph-title">Coach</div>
-                <div class="ph-link" style="color:#1FA55A">● online</div>
-              </div>
-              <div class="chat">
-                <div class="bubble me">I had a chicken burrito bowl for lunch — rice, black beans, guac</div>
-                <div class="bubble ai">Nice choice! I've logged it for you 👇<span class="logged">✓ Logged · ~620 cal · 42p · 58c · 22f</span></div>
-                <div class="bubble me">Is that enough protein for today?</div>
-                <div class="bubble ai">You're at 128g of your 190g goal. Your salmon dinner tonight closes the gap easily 💪</div>
-                <div class="bubble me">Can I swap the salmon for something quicker?</div>
-                <div class="bubble ai">Sure — I'll ask Chef Remy for a 15-minute option with the same macros 👨‍🍳</div>
-              </div>
-              <div class="chat-input"><span>Ask me anything…</span><span>🎤 📷</span></div>
-            </div>
-            <div class="tabbar">
-              <div><span>🏠</span>Home</div>
-              <div><span>📓</span>Journal</div>
-              <div><div class="fabc" style="box-shadow:0 0 0 4px var(--peach)">Coach</div></div>
-              <div><span>🍽️</span>Menu</div>
-              <div><span>🏃</span>Move</div>
-            </div>
-          </div>
+          <div class="phone"><img class="shot" src="img/screens/coach.webp" alt="BODA Coach: logging four fried eggs by chat" width="600" height="1304" loading="lazy" decoding="async"></div>
         </div>
 
         <!-- Meal planner -->
         <div class="pslot" data-step="2">
-          <div class="phone">
-            <div class="sb"><span>9:41</span><span>5G · 100%</span></div>
-            <div class="screen">
-              <div class="toggle"><div class="on">Meal Planner</div><div>Groceries</div></div>
-              <div class="kitchen">
-                <div>
-                  <div class="est">EST. 2026 · YOUR KITCHEN</div>
-                  <div class="nm">Charlie's Kitchen</div>
-                </div>
-                <div class="chefpill"><div class="r">R</div><div>CHEF<b>Remy</b></div></div>
-              </div>
-              <div class="duo statduo">
-                <div class="wcard">
-                  <div class="k">CALORIES / DAY</div><div class="v">3,080 <small>/ 3,100</small></div>
-                  <div class="gbar"><i style="width:97%;background:#1FA55A"></i></div><div class="note" style="color:#1FA55A">On target</div>
-                </div>
-                <div class="wcard">
-                  <div class="k">GROCERY BUDGET</div><div class="v">$86 <small>/ $100 wk</small></div>
-                  <div class="gbar"><i style="width:86%;background:#C9A227"></i></div><div class="note" style="color:#C9A227">$14 left</div>
-                </div>
-              </div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
-                <div class="slab" style="margin:0">This week's prep</div>
-                <div class="ph-link">3 batches ›</div>
-              </div>
-              <div class="prep">
-                <div class="p" style="background:var(--navy);color:var(--cream)">
-                  <div class="tt">Sunday cook-up</div>
-                  <div class="ss">Makes 8 servings</div>
-                  <div class="ii">Chicken · rice · roasted veg</div>
-                </div>
-                <div class="p" style="background:var(--peach)">
-                  <div class="tt">Overnight oats</div>
-                  <div class="ss">Makes 5 servings</div>
-                  <div class="ii">Oats · berries · whey</div>
-                </div>
-              </div>
-              <div class="slab">Today · Wed</div>
-              <div class="mealrow"><div class="thumb" style="background:var(--peach)"></div><div><div class="lab">BREAKFAST</div><div class="tt">Overnight oats &amp; whey</div><span class="chip">makes 5 · eat 1</span></div><div class="cal">560<br>cal</div></div>
-              <div class="mealrow"><div class="thumb" style="background:#E1F3E6"></div><div><div class="lab">LUNCH</div><div class="tt">Chicken, rice &amp; veg bowl</div><span class="chip">makes 8 · eat 1.5</span></div><div class="cal">720<br>cal</div></div>
-              <div class="askchef"><div class="r">R</div>Ask Chef Remy to adjust the week…</div>
-            </div>
-            <div class="tabbar">
-              <div><span>🏠</span>Home</div>
-              <div><span>📓</span>Journal</div>
-              <div><div class="fabc">Coach</div></div>
-              <div class="active"><span>🍽️</span>Menu</div>
-              <div><span>🏃</span>Move</div>
-            </div>
-          </div>
+          <div class="phone"><img class="shot" src="img/screens/plan-with-boda.webp" alt="Plan with BODA: a week of meals planned in chat" width="600" height="1304" loading="lazy" decoding="async"></div>
         </div>
 
         <!-- Grocery -->
         <div class="pslot" data-step="3">
-          <div class="phone">
-            <div class="sb"><span>9:41</span><span>5G · 100%</span></div>
-            <div class="screen">
-              <div class="ph-title">Plan</div>
-              <div class="toggle"><div>Meal Planner</div><div class="on">Groceries</div></div>
-              <div class="gcount">9 to buy · 2 done</div>
-              <div class="addrow">
-                <div class="inp">Add an item…</div>
-                <div class="sq" style="background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">+</div>
-              </div>
-              <div class="slab">Produce</div>
-              <div class="gitem"><div class="box"></div><span>Baby spinach</span><span class="qty">2 bags</span></div>
-              <div class="gitem"><div class="box"></div><span>Mixed berries</span><span class="qty">18 oz</span></div>
-              <div class="slab">Protein</div>
-              <div class="gitem"><div class="box"></div><span>Chicken breast</span><span class="qty">2.5 lb</span></div>
-              <div class="gitem"><div class="box"></div><span>Salmon fillet</span><span class="qty">1.5 lb</span></div>
-              <div class="slab">Pantry</div>
-              <div class="gitem"><div class="box"></div><span>Quinoa</span><span class="qty">1 box</span></div>
-              <div class="slab">Done (2)</div>
-              <div class="gitem done"><div class="box"></div><span>Olive oil</span></div>
-              <div class="navybtn">Share / export list</div>
-              <div class="navybtn" style="background:var(--blue)">Send to Kroger cart →</div>
-            </div>
-            <div class="tabbar">
-              <div><span>🏠</span>Home</div>
-              <div><span>📓</span>Journal</div>
-              <div><div class="fabc">Coach</div></div>
-              <div class="active"><span>🍽️</span>Menu</div>
-              <div><span>🏃</span>Move</div>
-            </div>
-          </div>
+          <div class="phone"><img class="shot" src="img/screens/cart-instacart.webp" alt="BODA cart: this week's food sent to Instacart" width="600" height="1304" loading="lazy" decoding="async"></div>
         </div>
       </div>
 
@@ -667,29 +463,31 @@
     <div style="text-align:center;max-width:680px;margin:0 auto">
       <span class="kicker reveal">The flagship: Menu</span>
       <h2 class="reveal d1">Dinner is decided before you've thought about it.</h2>
-      <p class="lede reveal d2" style="margin-left:auto;margin-right:auto">Every recipe is vetted by registered dietitians, every week fits your goals and budget, and the whole thing bends to you — not the other way around.</p>
+      <p class="lede reveal d2" style="margin-left:auto;margin-right:auto">Every recipe is vetted by registered dietitians, every week fits your goals and budget, and the whole thing bends to you, not the other way around.</p>
+    </div>
+    <div class="screens-strip">
+      <figure class="reveal"><div class="phone"><img class="shot" src="img/screens/menu-week.webp" alt="BODA Menu: this week's breakfast, lunch and dinner" width="600" height="1304" loading="lazy" decoding="async"></div><figcaption>This week, planned</figcaption></figure>
+      <figure class="reveal d1"><div class="phone"><img class="shot" src="img/screens/cook-mode.webp" alt="BODA cooking mode: step one with a ten minute timer" width="600" height="1304" loading="lazy" decoding="async"></div><figcaption>Cooking mode</figcaption></figure>
+      <figure class="reveal d2"><div class="phone"><img class="shot" src="img/screens/cook-timer-lock-screen.webp" alt="BODA timer on the iPhone lock screen" width="600" height="1304" loading="lazy" decoding="async"></div><figcaption>Timers on your lock screen</figcaption></figure>
+      <figure class="reveal d3"><div class="phone"><img class="shot" src="img/screens/eating-out.webp" alt="BODA Eating out: best orders for what is left today" width="600" height="1304" loading="lazy" decoding="async"></div><figcaption>Eating out, sorted</figcaption></figure>
     </div>
     <div class="grid">
       <div class="feature reveal">
-        <div class="icon" style="background:rgba(255,111,99,.18)">🍽️</div>
         <h3>Weekly meal plans</h3>
-        <p>A full week of RD-vetted meals matched to your goals, allergies, calorie target, and grocery budget — with batch-prep sessions so you cook twice, not fourteen times.</p>
+        <p>A full week of meals matched to your goals, allergies, calorie target and grocery budget, with weeknight dinners that fit the time you have.</p>
       </div>
       <div class="feature reveal d1">
-        <div class="icon" style="background:rgba(55,138,221,.2)">🛒</div>
         <h3>Groceries, ordered in-app</h3>
-        <p>Your plan becomes a shopping list automatically — organized by aisle and scaled to your household. Then order it without leaving the app: one tap sends everything to your Kroger cart.</p>
+        <p>Your plan becomes a shopping list automatically, organized by aisle and scaled to your household. Then order it without leaving the app: one tap sends everything to Instacart.</p>
       </div>
       <div class="feature reveal d2">
-        <div class="icon" style="background:rgba(254,254,242,.12)">👨‍🍳</div>
-        <h3>Your chef, your rules</h3>
-        <p>Don't like a meal? Ask Chef Remy to adjust the week. Swap dishes, tune preferences, regenerate — the plan adapts to you.</p>
+        <h3>Cook it step by step</h3>
+        <p>Cooking mode walks you through each recipe one step at a time, and its timers follow you to the lock screen. Ask BODA to swap anything you don't feel like making.</p>
       </div>
       <div class="feature reveal d3" style="position:relative">
         <span style="position:absolute;top:18px;right:18px;background:rgba(255,111,99,.18);color:var(--coral);font-size:11px;font-weight:700;padding:4px 12px;border-radius:99px;letter-spacing:.5px">COMING SOON</span>
-        <div class="icon" style="background:rgba(255,111,99,.18)">📲</div>
         <h3>Saw it on social? Send it to BODA.</h3>
-        <p>Found a recipe on TikTok, Instagram, or YouTube? Just share the link to BODA — it pulls the recipe, works out the macros, and drops it into your meals.</p>
+        <p>Found a recipe on TikTok, Instagram, or YouTube? Share the link to BODA. It pulls the recipe, works out the macros, and drops it into your meals.</p>
       </div>
     </div>
   </div>
@@ -698,53 +496,18 @@
 <section id="move">
   <div class="wrap">
     <div class="split rev">
-      <!-- MOVE screen (from BODA_Move) -->
-      <div class="phone dark reveal">
-        <div class="sb" style="color:var(--cream)"><span>9:41</span><span>5G · 100%</span></div>
-        <div class="screen">
-          <div class="ph-title" style="color:var(--cream)">Move</div>
-          <div style="font-size:10px;color:var(--muted)">Built around your goals, level &amp; body</div>
-          <div class="weekstrip">
-            <div class="d">M<b>28</b></div><div class="d">T<b>29</b></div><div class="d today">W<b>30</b></div><div class="d">T<b>1</b></div><div class="d">F<b>2</b></div><div class="d">S<b>3</b></div><div class="d">S<b>4</b></div>
-          </div>
-          <div class="workout">
-            <div class="lab">TODAY'S WORKOUT</div>
-            <div class="tt">Upper Body · Strength</div>
-            <div class="ss">42 min · 6 exercises · Intermediate</div>
-            <div class="chips"><span>Push focus</span><span>Low impact</span><span>Dumbbell</span></div>
-            <div class="start">Start workout</div>
-          </div>
-          <div class="streak">
-            <div class="top"><span>SHOW-UP STREAK</span><b>Top 8%</b></div>
-            <div class="n">12 <small>days moving</small></div>
-            <div class="bar"><i></i></div>
-          </div>
-          <div class="slab" style="color:var(--muted)">Leaderboard · this week</div>
-          <div class="lb">
-            <div class="row"><span class="rk">1</span><div class="av2">JD</div>Jordan D.<span class="w">6 workouts</span></div>
-            <div class="row"><span class="rk">2</span><div class="av2">MK</div>Maya K.<span class="w">5 workouts</span></div>
-            <div class="row you"><span class="rk">3</span><div class="av2" style="background:var(--coral)">C</div>You<span class="w">5 workouts</span></div>
-            <div class="row"><span class="rk">4</span><div class="av2">RP</div>Riley P.<span class="w">4 workouts</span></div>
-          </div>
-        </div>
-        <div class="tabbar">
-          <div><span>🏠</span>Home</div>
-          <div><span>📓</span>Journal</div>
-          <div><div class="fabc">Coach</div></div>
-          <div><span>🍽️</span>Menu</div>
-          <div class="active"><span>🏃</span>Move</div>
-        </div>
-      </div>
+      <!-- MOVE screen: real iOS simulator capture -->
+      <div class="phone dark reveal"><img class="shot" src="img/screens/move.webp" alt="BODA Move: today's Push workout, quick start and Apple Watch intervals" width="600" height="1304" loading="lazy" decoding="async"></div>
 
       <div>
         <span class="kicker reveal">Move</span>
         <h2 class="reveal d1">Show up. We'll handle the plan.</h2>
-        <p class="lede reveal d2">Answer a quick questionnaire and BODA builds a workout week around your goals, level, and body — then adapts it as you go. Streaks and a friends leaderboard keep you honest.</p>
+        <p class="lede reveal d2">Your training lives next to your meals. Open Move and today's workout is waiting, with quick starts, programs and intervals on your Apple Watch.</p>
         <ul class="checks reveal d3">
-          <li>Adaptive plans tuned to level, age &amp; mobility</li>
-          <li>Show-up streaks that reward consistency</li>
-          <li>Weekly leaderboard with your friends</li>
-          <li>Challenges are free for everyone — always</li>
+          <li>Today's workout, one tap to start</li>
+          <li>Programs, or build your own</li>
+          <li>Intervals on Apple Watch</li>
+          <li>Runs and workouts in one history</li>
         </ul>
       </div>
     </div>
@@ -757,8 +520,8 @@
     <h2 class="reveal d1">From download to dinner in four steps.</h2>
     <div class="steps">
       <div class="step reveal"><div class="n">1</div><h3>Tell us about you</h3><p>Goals, body stats, allergies, and how you like to eat. BODA calculates your calorie and macro targets.</p></div>
-      <div class="step reveal d1"><div class="n">2</div><h3>Set up your kitchen</h3><p>Name your restaurant and meet your chef. Yes, really — it's the fun part.</p></div>
-      <div class="step reveal d2"><div class="n">3</div><h3>Get your week</h3><p>A full meal plan, grocery list, and starter workout week — generated for you, ready to go.</p></div>
+      <div class="step reveal d1"><div class="n">2</div><h3>Plan with BODA</h3><p>A couple of quick questions about your week, and BODA plans every meal around it.</p></div>
+      <div class="step reveal d2"><div class="n">3</div><h3>Shop it in one tap</h3><p>Tick off what you already have and send the rest of the list to Instacart.</p></div>
       <div class="step reveal d3"><div class="n">4</div><h3>Live it</h3><p>Log with a scan or a photo, chat with your coach, keep your streak, and watch the trends move.</p></div>
     </div>
   </div>
@@ -826,8 +589,8 @@
 <section style="padding-bottom:0">
   <div class="wrap">
     <div class="cta-final reveal">
-      <h2>Your chef is ready when you are.</h2>
-      <p>BODA is in private beta on TestFlight. Request an invite, set up your kitchen, and get your first week of meals — free.</p>
+      <h2>Your week is ready when you are.</h2>
+      <p>BODA is in private beta on TestFlight. Request an invite and plan your first week with BODA.</p>
       <a class="btn" href="mailto:info@bodanutrition.com?subject=BODA%20beta%20access">Join the TestFlight beta</a>
     </div>
   </div>
