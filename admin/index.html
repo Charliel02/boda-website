@@ -6,6 +6,9 @@
 <meta name="robots" content="noindex, nofollow" />
 <title>BODA Admin</title>
 <link rel="icon" href="../favicon-32.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 <!--
   BODA admin dashboard.
 
@@ -216,6 +219,132 @@
     .side-foot{margin:0}
     .navgroup{display:contents} .grouphead{display:none!important}
     .navgroup .groupitems, .navgroup.closed .groupitems{display:contents} }
+
+  /* ══ Revamp (Dec 2026): BODA design + subtle liquid glass ══════════════════
+     Layered over the rules above so every view keeps working. Tokens follow
+     the app's homeTokens: cream page, navy ink, coral accent, peach washes,
+     Inter. Alerts are coral, never red. The glass is light and quiet: frosted
+     white over two soft coral glows, a hairline white edge, one soft shadow. */
+  :root{
+    --navy:#000031; --ink:#000031; --coral:#FF6F63; --coral-text:#C4473D; --coral-ink:#993C1D;
+    --peach:#FDEBE1; --cream:#FEFEF2; --white:#fff; --gray:#5C5C74;
+    --muted:rgba(0,0,49,.62); --faint:rgba(0,0,49,.43); --line:rgba(0,0,49,.08);
+    --good:#2E7D5B; --warn:#A8670F; --bad:#C4473D;
+    --radius:18px; --shadow:0 8px 28px rgba(0,0,49,.07), 0 1px 2px rgba(0,0,49,.04);
+    --glass:rgba(255,255,255,.58); --glass-strong:rgba(255,255,255,.74);
+    --glass-edge:rgba(255,255,255,.75); --blur:saturate(170%) blur(22px);
+  }
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:var(--cream);letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(42vmax 42vmax at 8% -6%, rgba(255,111,99,.20), transparent 62%),
+      radial-gradient(38vmax 38vmax at 104% 18%, rgba(253,235,225,.95), transparent 60%),
+      radial-gradient(34vmax 34vmax at 70% 110%, rgba(255,111,99,.10), transparent 60%),
+      var(--cream)}
+  .glass{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    border:1px solid var(--glass-edge);box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.9)}
+
+  /* Brand mark: the app's wordmark, tinted navy */
+  .logo{display:block;width:96px;height:32px;background:var(--navy);
+    -webkit-mask:url(boda-logo.png) no-repeat left center/contain;
+    mask:url(boda-logo.png) no-repeat left center/contain}
+  .logo.lg{width:132px;height:44px}
+
+  /* Login */
+  .login-card{background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    border:1px solid var(--glass-edge);border-radius:26px;padding:34px;
+    box-shadow:0 24px 60px rgba(0,0,49,.10), inset 0 1px 0 #fff}
+  .login-card .logo{margin-bottom:10px}
+  .field label{color:var(--muted);letter-spacing:.7px}
+  .field input,.toolbar input[type=search],.sheet-bar input[type=search],
+  .note-form textarea,.note-form input[type=date],textarea.fb,.drawer .field textarea,.drawer .field input{
+    background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:12px;
+    transition:border-color .15s, box-shadow .15s}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:rgba(255,111,99,.55)!important;
+    box-shadow:0 0 0 4px rgba(255,111,99,.14)}
+
+  /* Buttons: faded coral is the house button; navy for the one main action */
+  .btn{border-radius:999px;padding:10px 18px;background:rgba(255,255,255,.75);border-color:var(--line);
+    transition:transform .08s, background .15s, filter .15s}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+  .btn.coral,.btn.soft{background:var(--peach);color:var(--coral-text);border-color:transparent}
+  .btn.danger{background:transparent;color:var(--coral-text);border-color:rgba(196,71,61,.35)}
+  .btn.danger.solid{background:var(--coral);color:#fff;border-color:var(--coral)}
+  .btn.sm{padding:7px 13px;border-radius:999px}
+  .err{color:var(--coral-text)}
+
+  /* Shell: a frosted sidebar floating over the page, no navy block */
+  .shell{grid-template-columns:236px 1fr}
+  .side{position:sticky;top:0;height:calc(100vh - 28px);margin:14px 0 14px 14px;border-radius:24px;
+    background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    border:1px solid var(--glass-edge);box-shadow:var(--shadow), inset 0 1px 0 #fff;
+    color:var(--ink);padding:20px 12px}
+  .side .logo{margin:4px 10px 16px;flex-shrink:0}
+  .side .nav{flex:1;min-height:0;overflow:auto;margin:0 -4px;padding:0 4px}
+  .side-foot{flex-shrink:0;padding:10px 0 0}
+  .navgroup{margin-top:12px}
+  .nav button{color:var(--muted);font-weight:500;border-radius:12px;padding:9px 12px}
+  .nav button:hover{background:rgba(0,0,49,.045);color:var(--ink)}
+  .nav button.on{background:var(--peach);color:var(--coral-ink);font-weight:600}
+  .grouphead{color:var(--faint)!important}
+  .grouphead:hover{color:var(--ink)!important}
+  .groupitems button{padding-left:22px}
+  .side-foot{color:var(--muted)}
+  .side-foot button{color:var(--muted)}
+  .who{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;
+    background:rgba(255,255,255,.6);border:1px solid var(--glass-edge);margin-bottom:6px}
+  .avatar{width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--cream);
+    display:grid;place-items:center;font-size:12px;font-weight:600;flex-shrink:0}
+
+  main{padding:30px 34px 70px}
+  h1{font-size:28px;font-weight:700;letter-spacing:-.6px;margin:0 0 4px}
+  .lede{color:var(--muted)}
+
+  /* Surfaces */
+  .card,.stat,.chart,table{background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);
+    backdrop-filter:var(--blur);border:1px solid var(--glass-edge);
+    box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.9);border-radius:var(--radius)}
+  .stat b{font-size:30px;font-weight:300;letter-spacing:-.8px}
+  .stat span{color:var(--muted);font-weight:500;letter-spacing:.2px;text-transform:none;font-size:12.5px}
+  .sheet-wrap{background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    border:1px solid var(--glass-edge);border-radius:var(--radius);box-shadow:var(--shadow)}
+  table.sheet thead th{background:rgba(254,254,242,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  th{color:var(--muted)}
+  .chip{background:rgba(255,255,255,.75);font-weight:500}
+  .chip.on{background:var(--navy);color:var(--cream)}
+  .nav .count,.grouphead .gcount{background:var(--coral)}
+  .pill.rejected,.pill.failed{background:var(--peach);color:var(--coral-text)}
+  .pill.approved,.pill.live{background:rgba(46,125,91,.12);color:var(--good)}
+  .pill.pending,.pill.scheduled{background:rgba(226,160,63,.16);color:var(--warn)}
+  .problems{color:var(--coral-text)}
+
+  /* Drawer: a glass sheet */
+  .drawer-bg{background:rgba(0,0,49,.22);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .drawer{top:12px;right:12px;bottom:12px;border-radius:26px;width:min(580px,calc(100% - 24px));
+    background:rgba(254,254,242,.80);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    border:1px solid var(--glass-edge);box-shadow:-12px 0 48px rgba(0,0,49,.16), inset 0 1px 0 #fff;padding:26px}
+
+  /* People views */
+  .notice{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;
+    background:var(--peach);color:var(--coral-ink);font-size:13px;margin-bottom:16px}
+  .bigsearch{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:999px;margin-bottom:16px}
+  .bigsearch input{flex:1;border:0;background:transparent;padding:10px 0;font-size:15px}
+  .bigsearch input:focus{box-shadow:none}
+  .kv{display:grid;grid-template-columns:140px 1fr;gap:8px 14px;font-size:13.5px}
+  .kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:500}
+  .sect{font-size:11.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .tile{padding:16px;cursor:pointer;transition:transform .12s, box-shadow .15s}
+  .tile:hover{transform:translateY(-1px)}
+  .tile b{display:block;font-size:15px;margin:8px 0 2px}
+  .tile .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--peach);color:var(--coral-text);font-size:17px}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:1px}
+  .dot.ok{background:var(--good)} .dot.warn{background:#E2A03F} .dot.bad{background:var(--coral)}
+  .example{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+    background:rgba(0,0,49,.07);color:var(--muted);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:3px}
+  @media (max-width:820px){ .side{position:static;height:auto;margin:10px;border-radius:18px} }
 </style>
 </head>
 <body>
@@ -223,8 +352,8 @@
 <!-- ── Login ─────────────────────────────────────────────── -->
 <div class="login" id="login">
   <form class="login-card" id="loginForm">
-    <p class="brand">BO<span>DA</span> Admin</p>
-    <p class="sub">Sign in with your BODA account. Admin access only.</p>
+    <span class="logo lg" role="img" aria-label="BODA"></span>
+    <p class="sub">Admin. Sign in with your BODA account.</p>
     <div class="field">
       <label for="email">Email</label>
       <input id="email" type="email" autocomplete="username" required />
@@ -241,9 +370,19 @@
 <!-- ── Dashboard ─────────────────────────────────────────── -->
 <div class="shell" id="shell">
   <aside class="side">
-    <p class="brand">BO<span style="color:var(--coral)">DA</span></p>
+    <span class="logo" role="img" aria-label="BODA"></span>
     <nav class="nav" id="nav">
       <button data-view="overview" class="on">Overview</button>
+
+      <div class="navgroup" data-group="people">
+        <button class="grouphead" data-toggle="people">
+          <span class="caret">&#9660;</span> People
+        </button>
+        <div class="groupitems">
+          <button data-view="users">Users</button>
+          <button data-view="support">Support</button>
+        </div>
+      </div>
 
       <div class="navgroup" data-group="food">
         <button class="grouphead" data-toggle="food">
@@ -282,12 +421,12 @@
         </button>
         <div class="groupitems">
           <button data-view="usage">Usage</button>
-          <button data-view="admins">Admins</button>
+          <button data-view="admins">Team &amp; permissions</button>
         </div>
       </div>
     </nav>
     <div class="side-foot">
-      <div id="whoami"></div>
+      <div class="who"><span class="avatar" id="whoAvatar">·</span><div id="whoami" class="small"></div></div>
       <button id="signOut">Sign out</button>
     </div>
   </aside>
@@ -357,6 +496,23 @@ $('signOut').addEventListener('click', async () => {
   location.reload();
 });
 
+// Local preview only: on localhost, ?preview opens the dashboard without
+// signing in so the layout can be checked. Nothing extra is readable this way:
+// every query still runs as an anonymous visitor and row-level security
+// returns nothing. On bodanutrition.com this branch never runs.
+const IS_LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
+if (IS_LOCAL && new URLSearchParams(location.search).has('preview')) {
+  queueMicrotask(() => {
+    state.user = { id: 'preview', email: 'preview@localhost' };
+    $('whoami').textContent = 'Preview · not signed in';
+    $('whoAvatar').textContent = 'P';
+    $('login').style.display = 'none';
+    $('shell').style.display = 'grid';
+    render();
+    loadAll();
+  });
+}
+
 async function start() {
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return;
@@ -374,6 +530,7 @@ async function start() {
 
   state.user = user;
   $('whoami').textContent = prof.first_name ? `${prof.first_name} · admin` : 'admin';
+  $('whoAvatar').textContent = (prof.first_name || user.email || '?').slice(0, 1).toUpperCase();
   $('login').style.display = 'none';
   $('shell').style.display = 'grid';
   render();
@@ -440,7 +597,7 @@ function render() {
   ({ overview: viewOverview, recipes: viewRecipes, exercises: viewExercises,
      workouts: viewWorkouts, usage: viewUsage, admins: viewAdmins,
      dailynote: viewDailyNote, splitreviews: viewSplitReviews,
-     catalog: viewCatalog, menu: menu.view })[state.view]();
+     catalog: viewCatalog, menu: menu.view, users: viewUsers, support: viewSupport })[state.view]();
 }
 
 function viewOverview() {
@@ -1448,11 +1605,278 @@ function drawSubs() {
   });
 }
 
+// ── People: Users and Support ───────────────────────────────
+// UI first (Dec 2026). Searching people, emailing, terminating and refunding
+// need admin-only server functions that check is_admin on the server and log
+// every action; until those are approved and deployed, the buttons here are
+// switched off and say so. Health data, food logs and Coach chats are never
+// shown here — support sees account, plan, devices and errors.
+const NOT_CONNECTED = 'Connects once the admin server functions are approved';
+
+// Example people, for checking the layout on localhost only. Never shown live.
+const EXAMPLE_PEOPLE = [
+  { name: 'Jordan Reyes', email: 'jordan@example.com', plan: 'Pro', store: 'App Store',
+    joined: 'Nov 3, 2026', active: '2 hours ago', status: 'ok', version: '1.0.0 (52)',
+    device: 'iPhone 15 · iOS 26.1', problems: [] },
+  { name: 'Sam Patel', email: 'sam.patel@example.com', plan: 'Free', store: '—',
+    joined: 'Dec 1, 2026', active: 'Yesterday', status: 'warn', version: '1.0.0 (48)',
+    device: 'iPhone 12 mini · iOS 25.4',
+    problems: ['3 food logs waiting to sync since Dec 18', 'Sign-in failed twice: wrong password'] },
+  { name: 'Alex Kim', email: 'alexk@example.com', plan: 'Pro', store: 'Web (Stripe)',
+    joined: 'Oct 12, 2026', active: 'Dec 9', status: 'bad', version: '1.0.0 (41)',
+    device: 'iPhone 14 Pro · iOS 26.0', problems: ['Payment failed Dec 9: card declined'] },
+];
+
+function viewUsers() {
+  main.innerHTML = `
+    <h1>Users</h1>
+    <p class="lede">Find anyone by email or name.</p>
+    <div class="notice">${NOT_CONNECTED}. Search, email, refunds and terminating accounts switch on then.</div>
+    <div class="bigsearch glass">
+      <span class="muted" aria-hidden="true">⌕</span>
+      <input id="userQ" type="search" placeholder="Email or name" autocomplete="off" />
+      <button class="btn primary sm" id="userGo" disabled title="${NOT_CONNECTED}">Search</button>
+    </div>
+    <div id="userResults">
+      <div class="card empty">Search for someone to see their account, plan, devices and any problems.
+        ${IS_LOCAL ? '<div style="margin-top:12px"><button class="btn soft sm" id="userExample">Show example people</button></div>' : ''}
+      </div>
+    </div>`;
+  const ex = $('userExample');
+  if (ex) ex.onclick = () => {
+    $('userResults').innerHTML = `
+      <table>
+        <thead><tr><th>Person</th><th>Plan</th><th>Joined</th><th>Last active</th><th>Health</th></tr></thead>
+        <tbody>${EXAMPLE_PEOPLE.map((u, i) => `
+          <tr class="clickable" data-i="${i}">
+            <td><b>${esc(u.name)}</b><span class="example">Example</span><div class="tiny muted">${esc(u.email)}</div></td>
+            <td>${esc(u.plan)}${u.store !== '—' ? `<div class="tiny muted">${esc(u.store)}</div>` : ''}</td>
+            <td>${esc(u.joined)}</td>
+            <td>${esc(u.active)}</td>
+            <td><span class="dot ${u.status}"></span>${u.status === 'ok' ? 'All good' : u.status === 'warn' ? 'Needs a look' : 'Problem'}</td>
+          </tr>`).join('')}</tbody>
+      </table>`;
+    $('userResults').querySelectorAll('tr[data-i]').forEach(tr =>
+      tr.onclick = () => openPerson(EXAMPLE_PEOPLE[Number(tr.dataset.i)]));
+  };
+}
+
+function openPerson(u) {
+  const off = `disabled title="${NOT_CONNECTED}"`;
+  const appStore = u.store === 'App Store';
+  openDrawer(`
+    <div class="row" style="align-items:center;margin-bottom:14px">
+      <span class="avatar" style="width:44px;height:44px;font-size:16px">${esc(u.name[0])}</span>
+      <div class="grow">
+        <h2>${esc(u.name)}${u === EXAMPLE_PEOPLE.find(x => x === u) ? '<span class="example">Example</span>' : ''}</h2>
+        <div class="small muted">${esc(u.email)}</div>
+      </div>
+      <button class="btn sm" id="drawerClose">Close</button>
+    </div>
+    <div class="actions" style="margin:0 0 6px">
+      <button class="btn soft sm" id="personEmail">Email</button>
+      <button class="btn sm" ${off}>Send password reset</button>
+      <button class="btn sm" ${off}>Resend confirmation</button>
+    </div>
+
+    <div class="sect">Account</div>
+    <div class="card"><dl class="kv">
+      <dt>Plan</dt><dd>${esc(u.plan)}${u.store !== '—' ? ` · ${esc(u.store)}` : ''}</dd>
+      <dt>Joined</dt><dd>${esc(u.joined)}</dd>
+      <dt>Last active</dt><dd>${esc(u.active)}</dd>
+      <dt>App version</dt><dd>${esc(u.version)}</dd>
+      <dt>Device</dt><dd>${esc(u.device)}</dd>
+    </dl></div>
+
+    <div class="sect">Problems</div>
+    <div class="card">${u.problems.length
+      ? u.problems.map(p => `<div class="small" style="padding:4px 0"><span class="dot ${u.status}"></span>${esc(p)}</div>`).join('')
+      : '<div class="small muted">Nothing wrong that BODA can see.</div>'}</div>
+
+    <div class="sect">Money</div>
+    <div class="card">
+      ${appStore
+        ? `<div class="small">Bought through the App Store. Apple handles these refunds; developers can't issue them.
+             Send them to <b>reportaproblem.apple.com</b> to ask Apple.</div>
+           <div class="actions"><button class="btn soft sm" id="personAppleRefund">Email the Apple refund link</button></div>`
+        : u.plan === 'Pro'
+          ? `<div class="small">Paid on the web through Stripe.</div>
+             <div class="actions"><button class="btn sm" ${off}>Refund last payment</button></div>`
+          : '<div class="small muted">No payments.</div>'}
+    </div>
+
+    <div class="sect">Danger</div>
+    <div class="card">
+      <div class="small">Deletes their account and everything in it, the same way “Delete my account” does in the app. Can't be undone.</div>
+      <div class="actions"><button class="btn danger sm" ${off}>Terminate account…</button></div>
+    </div>
+    <p class="tiny muted" style="margin-top:16px">Food logs, health data and Coach chats are private and never shown here.</p>`);
+  $('drawerClose').onclick = closeDrawer;
+  $('personEmail').onclick = () => openCompose(u);
+  const ar = $('personAppleRefund');
+  if (ar) ar.onclick = () => openCompose(u, 'refund');
+}
+
+const EMAIL_TEMPLATES = {
+  blank: { label: 'Blank', subject: '', body: '' },
+  signin: { label: 'Trouble signing in', subject: 'Getting back into BODA',
+    body: 'Hi {first},\n\nI\'ve sent a password reset link to this address. Open it on your phone and pick a new password, then sign in again.\n\nIf it doesn\'t arrive in a few minutes, check your spam folder or reply here.\n\nCharlie\nBODA' },
+  sync: { label: 'Logs not syncing', subject: 'Your BODA logs',
+    body: 'Hi {first},\n\nSome of your logs are waiting to sync. Open BODA while you\'re on Wi-Fi or a good signal and leave it open for a minute; they\'ll upload on their own. Nothing is lost.\n\nIf they\'re still stuck tomorrow, reply here and I\'ll look into it.\n\nCharlie\nBODA' },
+  refund: { label: 'App Store refund', subject: 'Your BODA refund',
+    body: 'Hi {first},\n\nPurchases made through the App Store are refunded by Apple, not by us. You can request one here:\n\nhttps://reportaproblem.apple.com\n\nSign in with the Apple ID you used to buy BODA Pro, find BODA, and choose "Request a refund".\n\nCharlie\nBODA' },
+};
+
+function openCompose(u, tpl = 'blank') {
+  const first = (u.name || '').split(' ')[0] || 'there';
+  const fill = k => ({ subject: EMAIL_TEMPLATES[k].subject, body: EMAIL_TEMPLATES[k].body.replace(/\{first\}/g, first) });
+  const t = fill(tpl);
+  openDrawer(`
+    <div class="row" style="align-items:center;margin-bottom:14px">
+      <div class="grow"><h2>Email ${esc(first)}</h2><div class="small muted">${esc(u.email)}</div></div>
+      <button class="btn sm" id="composeBack">Back</button>
+    </div>
+    <div class="field"><label>Template</label>
+      <div class="picker" id="tplPick">${Object.entries(EMAIL_TEMPLATES).map(([k, v]) =>
+        `<button class="pick${k === tpl ? ' on' : ''}" data-k="${k}">${esc(v.label)}</button>`).join('')}</div></div>
+    <div class="field"><label>From</label><input value="Charlie at BODA &lt;charlie@bodanutrition.com&gt;" disabled /></div>
+    <div class="field"><label for="cSubj">Subject</label><input id="cSubj" value="${esc(t.subject)}" /></div>
+    <div class="field"><label for="cBody">Message</label><textarea id="cBody" style="min-height:220px">${esc(t.body)}</textarea></div>
+    <div class="actions"><button class="btn primary" disabled title="${NOT_CONNECTED}">Send</button>
+      <span class="small muted" style="align-self:center">${NOT_CONNECTED}.</span></div>`);
+  $('composeBack').onclick = () => openPerson(u);
+  $('tplPick').querySelectorAll('button[data-k]').forEach(b => b.onclick = () => openCompose(u, b.dataset.k));
+}
+
+const PLAYBOOKS = [
+  { ic: '🔑', title: 'Can\'t sign in', steps: [
+    'Search for them in Users and check the account exists under that email.',
+    'Send a password reset. If they signed up with Apple, there is no password: they sign in with Apple again.',
+    'Still stuck: check Problems for repeated failed sign-ins and email them the “Trouble signing in” template.'] },
+  { ic: '✉️', title: 'No confirmation email', steps: [
+    'Ask them to check spam. Mail comes from bodanutrition.com.',
+    'Resend the confirmation from their account.',
+    'If they used Apple “Hide My Email”, mail goes through Apple\'s relay; make sure bodanutrition.com is registered with Apple.'] },
+  { ic: '⟳', title: 'Logs not syncing', steps: [
+    'Open their account: Problems shows how many logs are waiting and since when.',
+    'Waiting logs upload by themselves once the app is open with a signal. Nothing is lost.',
+    'If it\'s been more than a day, note their app version; an old build may need updating from TestFlight or the App Store.'] },
+  { ic: '💳', title: 'Refund or billing', steps: [
+    'Open their account and look at Money to see where they paid.',
+    'App Store: Apple refunds, not us. Send the “App Store refund” template.',
+    'Web (Stripe): refund the last payment from their account. Only Charlie can do this.'] },
+  { ic: '🗑', title: 'Delete my account', steps: [
+    'They can do it themselves in the app: Profile → Delete account.',
+    'If they can\'t get in, confirm it\'s really them by replying from the email on the account, then use Terminate account.',
+    'It can\'t be undone. Their subscription isn\'t cancelled by deleting; App Store subscriptions are cancelled in their iPhone settings.'] },
+  { ic: '⚠️', title: 'App crashing or blank', steps: [
+    'Check their app version and device in their account.',
+    'Ask them to force-quit and reopen, then update to the latest build.',
+    'If it keeps happening, write down what screen and what they tapped, and send it to Charlie.'] },
+];
+
+function viewSupport() {
+  main.innerHTML = `
+    <h1>Support</h1>
+    <p class="lede">The common problems, and what to do about each.</p>
+    <div class="tiles">${PLAYBOOKS.map((p, i) => `
+      <div class="card tile" data-i="${i}" role="button" tabindex="0">
+        <span class="ic" aria-hidden="true">${p.ic}</span><b>${esc(p.title)}</b>
+        <span class="small muted">${p.steps.length} steps</span>
+      </div>`).join('')}</div>
+    <div id="playbook"></div>`;
+  main.querySelectorAll('.tile').forEach(t => t.onclick = () => {
+    const p = PLAYBOOKS[Number(t.dataset.i)];
+    $('playbook').innerHTML = `
+      <div class="card" style="margin-top:16px">
+        <b style="font-size:16px">${esc(p.title)}</b>
+        <ol style="margin:10px 0 0;padding-left:20px">${p.steps.map(s => `<li class="small" style="margin:6px 0">${esc(s)}</li>`).join('')}</ol>
+        <div class="actions"><button class="btn soft sm" id="pbUsers">Find the person</button></div>
+      </div>`;
+    $('pbUsers').onclick = () => $('nav').querySelector('button[data-view="users"]').click();
+  });
+}
+
+// ── Team roles ──────────────────────────────────────────────
+// What each role may do. UI only until the admin functions exist: today
+// profiles.is_admin is one switch, so everyone with access has all of it.
+// When roles ship they are enforced on the SERVER, per action, never by
+// hiding buttons here.
+const PERMISSIONS = [
+  { key: 'users.view',    label: 'Search people and see accounts' },
+  { key: 'users.email',   label: 'Email people' },
+  { key: 'users.fix',     label: 'Send password resets and confirmations' },
+  { key: 'money.refund',  label: 'Refund payments' },
+  { key: 'users.delete',  label: 'Terminate accounts' },
+  { key: 'content.edit',  label: 'Edit recipes, Menu and exercises' },
+  { key: 'content.notes', label: 'Write the daily note' },
+  { key: 'stats.view',    label: 'See usage numbers' },
+  { key: 'team.manage',   label: 'Add employees and change roles' },
+];
+const ALL_PERMS = PERMISSIONS.map(p => p.key);
+const ROLES = [
+  { key: 'owner',   label: 'Owner',   perms: ALL_PERMS },
+  { key: 'support', label: 'Support', perms: ['users.view', 'users.email', 'users.fix', 'stats.view'] },
+  { key: 'content', label: 'Content', perms: ['content.edit', 'content.notes', 'stats.view'] },
+  { key: 'viewer',  label: 'Viewer',  perms: ['stats.view'] },
+];
+
+let empDraft = { email: '', name: '' };
+function openAddEmployee(roleKey = 'support', custom = null) {
+  const role = ROLES.find(r => r.key === roleKey) ?? ROLES[1];
+  const perms = custom ?? role.perms;
+  const off = `disabled title="${NOT_CONNECTED}"`;
+  openDrawer(`
+    <div class="row" style="align-items:center;margin-bottom:14px">
+      <div class="grow"><h2>Add employee</h2>
+        <div class="small muted">They sign in with their own BODA account.</div></div>
+      <button class="btn sm" id="empClose">Close</button>
+    </div>
+    <div class="field"><label for="empEmail">Work email</label>
+      <input id="empEmail" type="email" placeholder="name@bodanutrition.com" value="${esc(empDraft.email)}" /></div>
+    <div class="field"><label for="empName">Name</label><input id="empName" placeholder="First and last name" value="${esc(empDraft.name)}" /></div>
+    <div class="field"><label>Role</label>
+      <div class="picker" id="empRole">${ROLES.map(r =>
+        `<button class="pick${r.key === role.key && !custom ? ' on' : ''}" data-k="${r.key}">${esc(r.label)}</button>`).join('')}
+        ${custom ? '<button class="pick on" disabled>Custom</button>' : ''}</div></div>
+    <div class="field"><label>Permissions</label>
+      <div class="card" style="padding:6px 14px" id="empPerms">${PERMISSIONS.map(pm => `
+        <label class="row small" style="align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);
+          text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--ink);font-weight:500;margin:0">
+          <input type="checkbox" data-p="${pm.key}" ${perms.includes(pm.key) ? 'checked' : ''} style="width:auto;accent-color:var(--coral)" />
+          ${esc(pm.label)}${['money.refund', 'users.delete', 'team.manage'].includes(pm.key)
+            ? ' <span class="tiny" style="color:var(--coral-text)">· sensitive</span>' : ''}
+        </label>`).join('')}</div></div>
+    <div class="actions"><button class="btn primary" ${off}>Send invite</button>
+      <span class="small muted" style="align-self:center">${NOT_CONNECTED}.</span></div>`);
+  $('empClose').onclick = () => { empDraft = { email: '', name: '' }; closeDrawer(); };
+  $('empEmail').oninput = e => { empDraft.email = e.target.value; };
+  $('empName').oninput = e => { empDraft.name = e.target.value; };
+  $('empRole').querySelectorAll('button[data-k]').forEach(b => b.onclick = () => openAddEmployee(b.dataset.k));
+  $('empPerms').querySelectorAll('input[data-p]').forEach(cb => cb.onchange = () => {
+    const picked = [...$('empPerms').querySelectorAll('input[data-p]:checked')].map(x => x.dataset.p);
+    const match = ROLES.find(r => r.perms.length === picked.length && r.perms.every(p => picked.includes(p)));
+    openAddEmployee(match?.key ?? role.key, match ? null : picked);
+  });
+}
+
 function viewAdmins() {
   main.innerHTML = `
-    <h1>Admins</h1>
-    <p class="lede">Who can review recipes, edit the library, and see other users'
-      submissions. Search by email or name to give someone access.</p>
+    <div class="row" style="align-items:flex-end;margin-bottom:6px">
+      <div class="grow"><h1>Team &amp; permissions</h1>
+        <p class="lede" style="margin:0">Who works in this dashboard, and what each person can do.</p></div>
+      <button class="btn primary" id="addEmployee">Add employee</button>
+    </div>
+    <div class="sect">Roles</div>
+    <div class="sheet-wrap" style="margin-bottom:6px">
+      <table class="sheet" style="min-width:0">
+        <thead><tr><th>Permission</th>${ROLES.map(r => `<th style="text-align:center">${esc(r.label)}</th>`).join('')}</tr></thead>
+        <tbody>${PERMISSIONS.map(pm => `<tr style="cursor:default"><td>${esc(pm.label)}</td>${ROLES.map(r =>
+          `<td style="text-align:center">${r.perms.includes(pm.key) ? '<span style="color:var(--good);font-weight:700">✓</span>' : '<span class="muted">–</span>'}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <p class="tiny muted" style="margin:0 0 8px">Roles save once the admin server functions are approved. Until then everyone listed below has full access.</p>
+    <div class="sect">People with access</div>
     <div class="toolbar">
       <input type="search" id="aq" placeholder="Search by email or name (2+ characters)"
              value="${esc(adminSearch)}" />
@@ -1469,6 +1893,7 @@ function viewAdmins() {
     drawAdmins();
   };
   $('aq').addEventListener('keydown', e => { if (e.key === 'Enter') $('aSearch').click(); });
+  $('addEmployee').onclick = () => openAddEmployee();
   refreshAdmins(adminSearch).then(drawAdmins);
 }
 
@@ -1481,11 +1906,12 @@ function drawAdmins() {
   }
   const me = state.user?.id;
   box.innerHTML = `
-    <table><thead><tr><th>Email</th><th>Name</th><th>Joined</th><th></th></tr></thead>
+    <table><thead><tr><th>Email</th><th>Name</th><th>Role</th><th>Joined</th><th></th></tr></thead>
     <tbody>${state.admins.map(u => `
       <tr>
         <td><b>${esc(u.email)}</b>${u.user_id === me ? ' <span class="pill approved">you</span>' : ''}</td>
         <td class="muted">${esc([u.first_name, u.last_name].filter(Boolean).join(' ') || '—')}</td>
+        <td>${u.is_admin ? '<span class="pill done">Full access</span>' : '<span class="muted small">—</span>'}</td>
         <td class="muted small">${new Date(u.created_at).toLocaleDateString()}</td>
         <td style="text-align:right">
           ${u.is_admin
