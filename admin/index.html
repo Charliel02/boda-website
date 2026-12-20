@@ -415,6 +415,16 @@
         </div>
       </div>
 
+      <div class="navgroup" data-group="money">
+        <button class="grouphead" data-toggle="money">
+          <span class="caret">&#9660;</span> Money
+        </button>
+        <div class="groupitems">
+          <button data-view="revenue">Revenue</button>
+          <button data-view="pnl">P&amp;L</button>
+        </div>
+      </div>
+
       <div class="navgroup" data-group="ops">
         <button class="grouphead" data-toggle="ops">
           <span class="caret">&#9660;</span> Operations
@@ -597,7 +607,7 @@ function render() {
   ({ overview: viewOverview, recipes: viewRecipes, exercises: viewExercises,
      workouts: viewWorkouts, usage: viewUsage, admins: viewAdmins,
      dailynote: viewDailyNote, splitreviews: viewSplitReviews,
-     catalog: viewCatalog, menu: menu.view, users: viewUsers, support: viewSupport })[state.view]();
+     catalog: viewCatalog, menu: menu.view, users: viewUsers, support: viewSupport, revenue: viewRevenue, pnl: viewPnl })[state.view]();
 }
 
 function viewOverview() {
@@ -1858,6 +1868,184 @@ function openAddEmployee(roleKey = 'support', custom = null) {
     const match = ROLES.find(r => r.perms.length === picked.length && r.perms.every(p => picked.includes(p)));
     openAddEmployee(match?.key ?? role.key, match ? null : picked);
   });
+}
+
+// ── Money: Revenue and P&L ──────────────────────────────────
+// Totals only, never a person. The numbers come from one admin-only server
+// function, admin_finance(months), that returns per-month aggregates:
+// active Pro subscribers by plan and store (user_entitlements), and AI cost
+// (chat_usage_daily + menu_coach_usage_daily). There is no payment ledger
+// yet, so revenue is ESTIMATED from active subscriptions at list price, and
+// the page says so. Fixed costs are typed in here.
+const PRICE = { monthly: 15, yearly: 110 };       // services/pro.ts PRO_PRICE
+const FEES = { app_store: 0.15, stripe_pct: 0.029, stripe_fixed: 0.30 }; // Apple Small Business rate; Stripe card rate
+const DEFAULT_FIXED = [
+  { name: 'Apple Developer Program', monthly: 99 / 12 },
+  { name: 'Supabase', monthly: 25 },
+  { name: 'Google Workspace', monthly: 7 },
+  { name: 'Domain (bodanutrition.com)', monthly: 20 / 12 },
+  { name: 'Expo EAS builds', monthly: 0 },
+];
+let finance = { months: 6, data: null, error: null, fixed: null };
+// 'YYYY-MM-01' read as a local date: new Date('2026-12-01') is UTC midnight,
+// which is still November 30 anywhere west of London.
+const monthOf = iso => { const [y, m] = String(iso).split('-').map(Number); return new Date(y, (m || 1) - 1, 1); };
+const money = n => (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+async function loadFinance() {
+  const { data, error } = await sb.rpc('admin_finance', { p_months: finance.months });
+  finance.data = error ? null : data;
+  finance.error = error ? error.message : null;
+  finance.example = false;
+  // Local preview only: example months so the layout can be checked.
+  if (!finance.data && IS_LOCAL) {
+    const now = new Date();
+    finance.data = Array.from({ length: finance.months }, (_, i) => {
+      const d = new Date(now.getFullYear(), now.getMonth() - (finance.months - 1 - i), 1);
+      const g = i + 1;
+      return { month: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`, monthly_app_store: 4 * g, monthly_stripe: 0,
+        yearly_app_store: 2 * g, yearly_stripe: g, ai_cost_cents: 40 + 25 * g };
+    });
+    finance.example = true;
+  }
+  if (!finance.fixed) {
+    try { finance.fixed = JSON.parse(localStorage.getItem('boda.admin.fixedCosts') || 'null'); } catch {}
+    finance.fixed = finance.fixed || DEFAULT_FIXED.map(x => ({ ...x }));
+  }
+}
+
+// One month's numbers from a row { month, monthly_app_store, monthly_stripe,
+// yearly_app_store, yearly_stripe, ai_cost_cents }.
+function monthNumbers(r, fixedTotal) {
+  const appGross = (r.monthly_app_store || 0) * PRICE.monthly + (r.yearly_app_store || 0) * PRICE.yearly / 12;
+  const webGross = (r.monthly_stripe || 0) * PRICE.monthly + (r.yearly_stripe || 0) * PRICE.yearly / 12;
+  const webSubs = (r.monthly_stripe || 0) + (r.yearly_stripe || 0);
+  const appFee = appGross * FEES.app_store;
+  // 30¢ per charge: monthly plans are charged every month, yearly once a year.
+  const webFee = webGross * FEES.stripe_pct + ((r.monthly_stripe || 0) + (r.yearly_stripe || 0) / 12) * FEES.stripe_fixed;
+  const ai = (r.ai_cost_cents || 0) / 100;
+  const revenue = appGross + webGross;
+  const net = revenue - appFee - webFee;
+  return { appGross, webGross, appFee, webFee, revenue, net, ai, fixed: fixedTotal,
+    profit: net - ai - fixedTotal,
+    subs: (r.monthly_app_store || 0) + (r.yearly_app_store || 0) + webSubs };
+}
+
+function financeNotConnected() {
+  return `<div class="notice">Money numbers connect once the admin_finance server function is approved
+    (totals only, never a person). ${finance.error ? `<span class="tiny" style="opacity:.7">(${esc(finance.error)})</span>` : ''}</div>`;
+}
+
+async function viewRevenue() {
+  main.innerHTML = `<h1>Revenue</h1><p class="lede">Subscribers and what they bring in each month.</p><div class="spinner">Loading…</div>`;
+  await loadFinance();
+  if (state.view !== 'revenue') return;
+  const rows = finance.data || [];
+  const fixedTotal = finance.fixed.reduce((n, x) => n + (Number(x.monthly) || 0), 0);
+  const cur = rows.length ? monthNumbers(rows[rows.length - 1], fixedTotal) : null;
+  const last = rows[rows.length - 1] || {};
+  main.innerHTML = `
+    <h1>Revenue</h1>
+    <p class="lede">Subscribers and what they bring in each month. Estimated from active subscriptions at list price.</p>
+    ${finance.example ? '<div class="notice">Example numbers, on this computer only.</div>' : finance.data ? '' : financeNotConnected()}
+    <div class="stats">
+      ${stat(cur ? cur.subs : '–', 'Pro subscribers')}
+      ${stat(cur ? money(cur.revenue) : '–', 'Monthly revenue (MRR)')}
+      ${stat(cur ? money(cur.revenue * 12) : '–', 'Yearly run rate')}
+      ${stat(cur ? money(cur.net) : '–', 'After store fees')}
+    </div>
+    <div class="sect">This month by plan</div>
+    <table><thead><tr><th>Plan</th><th>App Store</th><th>Web (Stripe)</th><th style="text-align:right">Monthly value</th></tr></thead><tbody>
+      <tr><td><b>Monthly</b> <span class="muted small">$${PRICE.monthly}/mo</span></td><td>${last.monthly_app_store ?? '–'}</td><td>${last.monthly_stripe ?? '–'}</td>
+        <td style="text-align:right">${finance.data ? money(((last.monthly_app_store || 0) + (last.monthly_stripe || 0)) * PRICE.monthly) : '–'}</td></tr>
+      <tr><td><b>Yearly</b> <span class="muted small">$${PRICE.yearly}/yr</span></td><td>${last.yearly_app_store ?? '–'}</td><td>${last.yearly_stripe ?? '–'}</td>
+        <td style="text-align:right">${finance.data ? money(((last.yearly_app_store || 0) + (last.yearly_stripe || 0)) * PRICE.yearly / 12) : '–'}</td></tr>
+    </tbody></table>
+    <div class="sect">Monthly revenue</div>
+    <div class="chart">${revenueChart(rows, fixedTotal)}</div>
+    <p class="tiny muted">App Store fee counted at Apple's 15% Small Business rate; Stripe at 2.9% + 30¢. Yearly plans are spread evenly across 12 months.</p>`;
+}
+
+function revenueChart(rows, fixedTotal) {
+  if (!rows.length) return '<div class="empty small">No months to show yet.</div>';
+  const nums = rows.map(r => monthNumbers(r, fixedTotal));
+  const max = Math.max(1, ...nums.map(n => n.revenue));
+  const w = 640, h = 170, bw = Math.min(48, (w - 40) / nums.length - 14);
+  const bars = nums.map((n, i) => {
+    const x = 30 + i * ((w - 40) / nums.length) + 7;
+    const bh = (n.revenue / max) * (h - 40);
+    const label = monthOf(rows[i].month).toLocaleDateString(undefined, { month: 'short' });
+    return `<rect x="${x}" y="${h - 22 - bh}" width="${bw}" height="${Math.max(bh, 1)}" rx="6" fill="${i === nums.length - 1 ? '#FF6F63' : '#000031'}"/>
+      <text x="${x + bw / 2}" y="${h - 6}" text-anchor="middle" font-size="11" fill="#5C5C74">${label}</text>
+      <text x="${x + bw / 2}" y="${h - 28 - bh}" text-anchor="middle" font-size="10.5" fill="#000031">${n.revenue ? money(n.revenue) : ''}</text>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Monthly revenue">${bars}</svg>`;
+}
+
+async function viewPnl() {
+  main.innerHTML = `<h1>P&amp;L</h1><p class="lede">Profit and loss by month.</p><div class="spinner">Loading…</div>`;
+  await loadFinance();
+  if (state.view !== 'pnl') return;
+  drawPnl();
+}
+
+function drawPnl() {
+  const rows = finance.data || [];
+  const fixedTotal = finance.fixed.reduce((n, x) => n + (Number(x.monthly) || 0), 0);
+  const nums = rows.map(r => monthNumbers(r, fixedTotal));
+  const cols = rows.map(r => monthOf(r.month).toLocaleDateString(undefined, { month: 'short', year: '2-digit' }));
+  const line = (label, key, opts = {}) => `<tr${opts.strong ? ' style="font-weight:700"' : ''}>
+      <td${opts.indent ? ' style="padding-left:26px"' : ''}>${label}</td>
+      ${nums.map(n => { const v = opts.neg ? -n[key] : n[key];
+        return `<td class="num" style="text-align:right;${v < 0 && opts.strong ? 'color:var(--coral-text)' : ''}">${money(v)}</td>`; }).join('')}
+      ${nums.length ? `<td class="num" style="text-align:right;font-weight:700">${money(nums.reduce((t, n) => t + (opts.neg ? -n[key] : n[key]), 0))}</td>` : ''}</tr>`;
+  const ytd = nums.reduce((t, n) => t + n.profit, 0);
+  main.innerHTML = `
+    <div class="row" style="align-items:flex-end">
+      <div class="grow"><h1>P&amp;L</h1><p class="lede" style="margin:0">Profit and loss by month. Revenue is estimated until payments are recorded.</p></div>
+      <div class="picker" id="pnlMonths">${[3, 6, 12].map(m => `<button class="pick${finance.months === m ? ' on' : ''}" data-m="${m}">${m} months</button>`).join('')}</div>
+    </div>
+    ${finance.example ? '<div class="notice">Example numbers, on this computer only.</div>' : finance.data ? '' : financeNotConnected()}
+    <div class="stats" style="margin-top:14px">
+      ${stat(nums.length ? money(nums[nums.length - 1].profit) : '–', 'Profit this month')}
+      ${stat(nums.length ? money(ytd) : '–', `Profit, last ${finance.months} months`)}
+      ${stat(nums.length ? money(nums[nums.length - 1].ai) : '–', 'AI cost this month')}
+      ${stat(money(fixedTotal), 'Fixed costs a month')}
+    </div>
+    <div class="sect">Statement</div>
+    ${nums.length ? `<div class="sheet-wrap"><table class="sheet" style="min-width:0">
+      <thead><tr><th></th>${cols.map(c => `<th style="text-align:right">${esc(c)}</th>`).join('')}<th style="text-align:right">Total</th></tr></thead>
+      <tbody>
+        ${line('App Store revenue', 'appGross', { indent: true })}
+        ${line('Web revenue', 'webGross', { indent: true })}
+        ${line('Revenue', 'revenue', { strong: true })}
+        ${line('Apple fee', 'appFee', { indent: true, neg: true })}
+        ${line('Stripe fee', 'webFee', { indent: true, neg: true })}
+        ${line('Net revenue', 'net', { strong: true })}
+        ${line('AI (Coach and Menu Coach)', 'ai', { indent: true, neg: true })}
+        ${line('Fixed costs', 'fixed', { indent: true, neg: true })}
+        ${line('Profit', 'profit', { strong: true })}
+      </tbody></table></div>` : '<div class="card empty small">The statement fills in once the money numbers connect.</div>'}
+    <div class="sect">Fixed costs</div>
+    <div class="card" id="fixedCosts">
+      ${finance.fixed.map((x, i) => `<div class="row" style="align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)">
+        <input class="grow" data-i="${i}" data-f="name" value="${esc(x.name)}" style="border:0;background:transparent;padding:6px 0;font-weight:500" />
+        <span class="muted small">$</span><input data-i="${i}" data-f="monthly" type="number" step="0.01" min="0" value="${(Number(x.monthly) || 0).toFixed(2)}"
+          style="width:96px;text-align:right;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.8)" />
+        <span class="muted small">/mo</span>
+        <button class="xbtn" data-del="${i}" title="Remove">×</button></div>`).join('')}
+      <div class="actions"><button class="btn soft sm" id="addCost">Add a cost</button>
+        <span class="tiny muted" style="align-self:center">Saved on this computer for now. Edit to match your real bills.</span></div>
+    </div>`;
+  $('pnlMonths').querySelectorAll('button[data-m]').forEach(b => b.onclick = async () => { finance.months = Number(b.dataset.m); await loadFinance(); drawPnl(); });
+  const save = () => localStorage.setItem('boda.admin.fixedCosts', JSON.stringify(finance.fixed));
+  $('fixedCosts').querySelectorAll('input[data-i]').forEach(inp => inp.onchange = () => {
+    const x = finance.fixed[Number(inp.dataset.i)];
+    x[inp.dataset.f] = inp.dataset.f === 'monthly' ? Math.max(0, Number(inp.value) || 0) : inp.value;
+    save(); drawPnl();
+  });
+  $('fixedCosts').querySelectorAll('button[data-del]').forEach(b => b.onclick = () => { finance.fixed.splice(Number(b.dataset.del), 1); save(); drawPnl(); });
+  $('addCost').onclick = () => { finance.fixed.push({ name: 'New cost', monthly: 0 }); save(); drawPnl(); };
 }
 
 function viewAdmins() {
